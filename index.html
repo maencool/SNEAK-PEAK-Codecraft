@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home">CodeCraft</a>
+      <nav class="topnav">
+        <a href="#editor" id="createLink">Create</a>
+        <a href="#explore">Explore</a>
+        <a href="#projects">Projects</a>
+        <a href="#admin" id="adminNavLink" class="hidden">Admin Panel</a>
+      </nav>
+      <div class="auth-actions" id="authActions">
+        <button class="secondary-btn" data-open-auth="login">Sign In</button>
+        <button class="primary-btn" data-open-auth="register">Join</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="homePage">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Create games with code, physics, and AI</p>
+            <h1>Build interactive worlds with CodeCraft Language.</h1>
+            <p class="hero-text">
+              CodeCraft reimagines beginner coding with a text-based language, live physics,
+              browser gameplay, and an AI assistant that writes valid CCL with you.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-btn" href="#editor">Start Creating</a>
+              <a class="secondary-btn" href="#explore">Browse Projects</a>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-stage-preview">
+              <div class="preview-ground"></div>
+              <div class="preview-character"></div>
+            </div>
+            <div class="hero-card-copy">
+              <h2>Scratch-inspired, built for more.</h2>
+              <p>Write clear commands like <code>MoveCharacter(10)</code>, <code>Jump(15)</code>, and <code>IfKey("Space")</code>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="feature-strip">
+          <article>
+            <h3>Custom CCL scripting</h3>
+            <p>Simple syntax for movement, variables, logic, loops, and custom functions.</p>
+          </article>
+          <article>
+            <h3>Real-time physics</h3>
+            <p>Gravity, velocity, jumping, and collision update every frame on the live stage.</p>
+          </article>
+          <article>
+            <h3>AI code support</h3>
+            <p>Ask for gameplay ideas in plain English and get valid CodeCraft Language back.</p>
+          </article>
+        </section>
+
+        <section class="projects-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Featured creations</p>
+              <h2>Published projects from the CodeCraft community</h2>
+            </div>
+            <a class="section-link" href="#explore">See all</a>
+          </div>
+          <div class="project-grid" id="featuredProjects"></div>
+        </section>
+      </section>
+
+      <section class="page" id="explorePage">
+        <section class="section-hero">
+          <p class="eyebrow">Explore</p>
+          <h1>Play what others are building.</h1>
+          <p>Open published CodeCraft projects directly in the browser and study the script behind them.</p>
+        </section>
+        <div class="project-grid" id="exploreProjects"></div>
+      </section>
+
+      <section class="page" id="projectsPage">
+        <section class="section-hero">
+          <p class="eyebrow">Projects</p>
+          <h1>Your saved creations.</h1>
+          <p>Open your saved projects, duplicate them into a new draft, or copy the script to build from it.</p>
+        </section>
+        <div class="project-grid" id="myProjectsGrid"></div>
+      </section>
+
+      <section class="page" id="adminPage">
+        <section class="section-hero">
+          <p class="eyebrow">Admin Panel</p>
+          <h1>Owner controls for CodeCraft.</h1>
+          <p>Only the owner account can see this page. Next we can add project deletion, user lookup, and ban tools here.</p>
+        </section>
+        <section class="admin-grid">
+          <article class="panel admin-stat-card">
+            <p class="eyebrow">Users</p>
+            <h2 id="adminUserCount">0</h2>
+            <p class="muted">Known accounts tracked in admin tools.</p>
+          </article>
+          <article class="panel admin-stat-card">
+            <p class="eyebrow">Projects</p>
+            <h2 id="adminProjectCount">0</h2>
+            <p class="muted">Saved projects currently available.</p>
+          </article>
+          <article class="panel admin-stat-card">
+            <p class="eyebrow">Published</p>
+            <h2 id="adminPublishedCount">0</h2>
+            <p class="muted">Projects visible in Explore right now.</p>
+          </article>
+        </section>
+
+        <section class="panel admin-section">
+          <div class="panel-header">
+            <h2>Owner Access</h2>
+            <button class="secondary-btn" id="refreshAdminBtn">Refresh</button>
+          </div>
+          <div class="status-box" id="adminStatusBox">
+            Signed in as <strong>Codecraft Team</strong>. This admin space is reserved for the owner account only.
+          </div>
+        </section>
+
+        <section class="panel admin-section">
+          <div class="panel-header">
+            <h2>User Lookup</h2>
+          </div>
+          <label class="admin-search">
+            Search by display name or email
+            <input type="text" id="adminUserSearch" placeholder="Type a username or email">
+          </label>
+          <div class="admin-list" id="adminUsersList"></div>
+        </section>
+
+        <section class="panel admin-section">
+          <div class="panel-header">
+            <h2>Project Moderation</h2>
+          </div>
+          <div class="admin-list" id="adminProjectsList"></div>
+        </section>
+      </section>
+
+      <section class="page" id="projectDetailPage">
+        <div class="editor-header">
+          <div>
+            <p class="eyebrow">Project Page</p>
+            <h1 id="detailProjectTitle">Loading project...</h1>
+          </div>
+          <div class="editor-actions">
+            <button class="secondary-btn" id="copyDetailCodeBtn">Copy Code</button>
+            <button class="primary-btn" id="remixProjectBtn">Save To My Projects</button>
+          </div>
+        </div>
+
+        <div class="editor-layout detail-layout">
+          <section class="panel stage-panel">
+            <div class="panel-header">
+              <h2>Live Project</h2>
+              <button class="secondary-btn" id="rerunDetailBtn">Run Again</button>
+            </div>
+            <div class="stage-shell">
+              <canvas id="detailStageCanvas" width="640" height="360"></canvas>
+            </div>
+            <div class="stage-readout" id="detailStageReadout"></div>
+          </section>
+
+          <section class="panel code-panel">
+            <div class="panel-header">
+              <h2>Project Code</h2>
+            </div>
+            <textarea id="detailCodeViewer" readonly spellcheck="false"></textarea>
+            <div class="editor-footer">
+              <p id="detailProjectDescription">Open a published project to see its script and run it here.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page editor-page" id="editorPage">
+        <div class="editor-header">
+          <div>
+            <p class="eyebrow">Editor</p>
+            <h1 id="projectTitleDisplay">Untitled Project</h1>
+          </div>
+          <div class="editor-actions">
+            <button class="secondary-btn" id="newProjectBtn">New Project</button>
+            <button class="secondary-btn" id="saveProjectBtn">Save Project</button>
+            <button class="secondary-btn" id="exportProjectBtn">Export JSON</button>
+            <button class="secondary-btn" id="importProjectBtn">Import JSON</button>
+            <button class="primary-btn" id="publishProjectBtn">Publish</button>
+            <input type="file" id="importProjectInput" accept=".json,application/json" hidden>
+          </div>
+        </div>
+
+        <div class="editor-layout">
+          <section class="panel code-panel">
+            <div class="panel-header">
+              <h2>CodeCraft Language</h2>
+              <button class="primary-btn" id="runBtn">Run</button>
+            </div>
+            <textarea id="codeEditor" spellcheck="false"></textarea>
+            <div class="editor-footer">
+              <p>Use commands like <code>WhenStart</code>, <code>Repeat(5)</code>, <code>Function(JumpBoost)</code>, <code>Call(JumpBoost)</code>, and <code>Set(score, 0)</code>.</p>
+            </div>
+            <div class="status-box" id="editorStatus">Ready to run your CodeCraft script.</div>
+          </section>
+
+          <section class="panel stage-panel">
+            <div class="panel-header">
+              <h2>Live Stage</h2>
+              <button class="secondary-btn" id="resetStageBtn">Reset</button>
+            </div>
+            <div class="stage-shell">
+              <canvas id="stageCanvas" width="640" height="360"></canvas>
+            </div>
+            <div class="stage-readout" id="stageReadout"></div>
+          </section>
+
+          <aside class="panel sidebar-panel">
+            <div class="panel-header">
+              <h2>AI Assistant</h2>
+            </div>
+            <div class="ai-panel">
+              <p class="muted">Ask for CCL help like "add movement controls" or "make the character jump."</p>
+              <textarea id="aiPrompt" placeholder="Describe what you want the code to do..."></textarea>
+              <button class="primary-btn" id="askAiBtn">Generate CCL</button>
+              <pre id="aiResponse" class="response-box">Sign in to use the AI assistant.</pre>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="character-panel">
+              <h3>Characters</h3>
+              <div class="character-card">
+                <strong>Hero</strong>
+                <p id="characterSummary">Position: (120, 260) | Size: 48 | Direction: 0</p>
+                <p class="muted">Skin: <span id="skinLabel">default</span></p>
+              </div>
+              <div class="control-grid">
+                <label>
+                  X Position
+                  <input type="number" id="characterPosX" value="120">
+                </label>
+                <label>
+                  Y Position
+                  <input type="number" id="characterPosY" value="260">
+                </label>
+                <label>
+                  Size
+                  <input type="number" id="characterSize" value="48" min="16" max="120">
+                </label>
+                <label>
+                  Direction
+                  <input type="number" id="characterDirection" value="0">
+                </label>
+              </div>
+              <button class="secondary-btn" id="applyCharacterBtn">Apply Character Settings</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="project-library">
+              <h3>Saved Projects</h3>
+              <div class="saved-list" id="savedProjects"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="authModal">
+    <div class="modal-card">
+      <button class="close-btn" id="closeAuthModal" aria-label="Close">x</button>
+      <p class="eyebrow" id="authModeLabel">Sign In</p>
+      <h2 id="authTitle">Welcome back</h2>
+      <form id="authForm">
+        <label id="authDisplayNameField" class="hidden">
+          Display Name
+          <input type="text" id="authDisplayName">
+        </label>
+        <label>
+          <span id="authIdentityLabel">Email</span>
+          <input type="email" id="authEmail" required>
+        </label>
+        <label>
+          Password
+          <input type="password" id="authPassword" required>
+        </label>
+        <button class="primary-btn" type="submit" id="authSubmitBtn">Sign In</button>
+      </form>
+      <p class="muted" id="authHint">Need an account? Use Join in the top bar.</p>
+      <p class="form-message" id="authMessage"></p>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="publishModal">
+    <div class="modal-card">
+      <button class="close-btn" id="closePublishModal" aria-label="Close">x</button>
+      <p class="eyebrow">Publish Project</p>
+      <h2>Share your creation</h2>
+      <form id="publishForm">
+        <label>
+          Title
+          <input type="text" id="publishTitle" required>
+        </label>
+        <label>
+          Description
+          <textarea id="publishDescription" required></textarea>
+        </label>
+        <button class="primary-btn" type="submit">Publish Now</button>
+      </form>
+      <p class="form-message" id="publishMessage"></p>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

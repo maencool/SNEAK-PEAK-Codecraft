@@ -1,0 +1,23 @@
+{
+  "name": "codecraft",
+  "version": "1.0.0",
+  "description": "CodeCraft platform with custom language, AI assistant, and physics engine",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "codecraft",
+    "game",
+    "ai",
+    "engine"
+  ],
+  "author": "you",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0",
+    "express": "^4.22.1"
+  }
+}
